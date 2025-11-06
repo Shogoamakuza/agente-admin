@@ -1,0 +1,15 @@
+{
+  "name": "agente-admin",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server_pro.js",
+  "scripts": {
+    "start": "node server_pro.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "better-sqlite3": "^9.4.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.19.0"
+  }
+}
