@@ -18,13 +18,45 @@ import { useState } from "react";
 export function CTASection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    nombre: '',
+    email: '',
+    telefono: '',
+    organizacion: '',
+    cargo: '',
+    tipoInstitucion: '',
+    interes: '',
+    mensaje: '',
+  });
+
+  const handleChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setSubmitted(true);
+    
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al enviar el formulario');
+      }
+
+      setSubmitted(true);
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('Hubo un error al enviar el formulario. Por favor, intente de nuevo.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -131,6 +163,8 @@ export function CTASection() {
                             id="name"
                             placeholder="Dr. Juan Pérez"
                             className="pl-10 bg-muted/50 border-border/50 focus:border-electric-blue"
+                            value={formData.nombre}
+                            onChange={(e) => handleChange('nombre', e.target.value)}
                             required
                           />
                         </div>
@@ -147,6 +181,8 @@ export function CTASection() {
                             type="email"
                             placeholder="juan@hospital.org"
                             className="pl-10 bg-muted/50 border-border/50 focus:border-electric-blue"
+                            value={formData.email}
+                            onChange={(e) => handleChange('email', e.target.value)}
                             required
                           />
                         </div>
@@ -165,6 +201,8 @@ export function CTASection() {
                             type="tel"
                             placeholder="+57 300 123 4567"
                             className="pl-10 bg-muted/50 border-border/50 focus:border-electric-blue"
+                            value={formData.telefono}
+                            onChange={(e) => handleChange('telefono', e.target.value)}
                             required
                           />
                         </div>
@@ -180,6 +218,8 @@ export function CTASection() {
                             id="institution"
                             placeholder="Hospital San José"
                             className="pl-10 bg-muted/50 border-border/50 focus:border-electric-blue"
+                            value={formData.organizacion}
+                            onChange={(e) => handleChange('organizacion', e.target.value)}
                             required
                           />
                         </div>
@@ -190,15 +230,15 @@ export function CTASection() {
                       <Label htmlFor="type" className="text-foreground">
                         Tipo de Institución
                       </Label>
-                      <Select required>
+                      <Select value={formData.tipoInstitucion} onValueChange={(value) => handleChange('tipoInstitucion', value)} required>
                         <SelectTrigger className="bg-muted/50 border-border/50 focus:border-electric-blue">
                           <SelectValue placeholder="Seleccione el tipo" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="ips">IPS - Institución Prestadora de Servicios</SelectItem>
-                          <SelectItem value="eps">EPS - Entidad Promotora de Salud</SelectItem>
-                          <SelectItem value="ente">Ente de Control / Secretaría de Salud</SelectItem>
-                          <SelectItem value="otro">Otro</SelectItem>
+                          <SelectItem value="IPS - Institución Prestadora de Servicios">IPS - Institución Prestadora de Servicios</SelectItem>
+                          <SelectItem value="EPS - Entidad Promotora de Salud">EPS - Entidad Promotora de Salud</SelectItem>
+                          <SelectItem value="Ente de Control / Secretaría de Salud">Ente de Control / Secretaría de Salud</SelectItem>
+                          <SelectItem value="Otro">Otro</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -207,15 +247,15 @@ export function CTASection() {
                       <Label htmlFor="interest" className="text-foreground">
                         Plataforma de Interés
                       </Label>
-                      <Select required>
+                      <Select value={formData.interes} onValueChange={(value) => handleChange('interes', value)} required>
                         <SelectTrigger className="bg-muted/50 border-border/50 focus:border-electric-blue">
                           <SelectValue placeholder="Seleccione la plataforma" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="silverhand">Silverhand - Plataforma IPS</SelectItem>
-                          <SelectItem value="silex">Silex - Control Territorial</SelectItem>
-                          <SelectItem value="lionheart">Lionheart - Motor EPS</SelectItem>
-                          <SelectItem value="full">Ecosistema Completo</SelectItem>
+                          <SelectItem value="Silverhand - Plataforma IPS">Silverhand - Plataforma IPS</SelectItem>
+                          <SelectItem value="Silex - Control Territorial">Silex - Control Territorial</SelectItem>
+                          <SelectItem value="Lionheart - Motor EPS">Lionheart - Motor EPS</SelectItem>
+                          <SelectItem value="Ecosistema Completo">Ecosistema Completo</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -228,6 +268,8 @@ export function CTASection() {
                         id="message"
                         placeholder="Describa brevemente sus necesidades o desafíos actuales..."
                         className="bg-muted/50 border-border/50 focus:border-electric-blue min-h-[100px] resize-none"
+                        value={formData.mensaje}
+                        onChange={(e) => handleChange('mensaje', e.target.value)}
                       />
                     </div>
 
