@@ -54,10 +54,10 @@ export function Header() {
             {/* CTA Button */}
             <div className="hidden md:block">
               <Button
-                asChild
                 className="bg-electric-blue hover:bg-electric-blue/90 text-primary-foreground font-medium rounded-xl px-6"
+                onClick={() => window.open('https://wa.me/573227500157?text=Hola,%20deseo%20agendar%20una%20consultoría%20con%20Mediauditspheres', '_blank')}
               >
-                <Link href="#contacto">Agendar Consultoría</Link>
+                Agendar Consultoría
               </Button>
             </div>
 
@@ -93,10 +93,10 @@ export function Header() {
                     </Link>
                   ))}
                   <Button
-                    asChild
-                    className="bg-electric-blue hover:bg-electric-blue/90 text-primary-foreground mt-2 rounded-xl"
+                    className="bg-electric-blue hover:bg-electric-blue/90 text-primary-foreground mt-2 rounded-xl w-full"
+                    onClick={() => window.open('https://wa.me/573227500157?text=Hola,%20deseo%20agendar%20una%20consultoría%20con%20Mediauditspheres', '_blank')}
                   >
-                    <Link href="#contacto">Agendar Consultoría</Link>
+                    Agendar Consultoría
                   </Button>
                 </div>
               </motion.div>

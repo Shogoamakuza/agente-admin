@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -76,14 +76,12 @@ export function HeroSection() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <Button
-            asChild
             size="lg"
             className="bg-electric-blue hover:bg-electric-blue/90 text-primary-foreground font-semibold rounded-xl px-8 h-14 text-base group"
+            onClick={() => window.open('https://wa.me/573227500157?text=Hola,%20deseo%20agendar%20una%20consultoría%20con%20Mediauditspheres', '_blank')}
           >
-            <Link href="#contacto">
-              Agendar Consultoría de Alto Nivel
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            Agendar Consultoría de Alto Nivel
+            <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
           </Button>
           <Button
             asChild

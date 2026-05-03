@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import { 
   Shield, 
   Activity, 
@@ -13,7 +14,8 @@ import {
   Clock,
   Users,
   Zap,
-  Lock
+  Lock,
+  ArrowRight
 } from "lucide-react";
 
 const products = [
@@ -197,6 +199,14 @@ export function BentoProducts() {
                   </motion.div>
                 ))}
               </div>
+              
+              <Button
+                className="w-full mt-8 bg-electric-blue hover:bg-electric-blue/90 text-primary-foreground rounded-xl group"
+                onClick={() => window.open('https://spheres-ai.co', '_blank')}
+              >
+                Explorar Silverhand
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
             </div>
           </motion.div>
 
@@ -223,6 +233,14 @@ export function BentoProducts() {
                   </div>
                 ))}
               </div>
+              
+              <Button
+                className="w-full mt-6 bg-emerald hover:bg-emerald/90 text-primary-foreground rounded-xl group"
+                onClick={() => window.open('https://spheres-ai.co', '_blank')}
+              >
+                Explorar Silex
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
             </div>
           </motion.div>
 
@@ -249,6 +267,14 @@ export function BentoProducts() {
                   </div>
                 ))}
               </div>
+              
+              <Button
+                className="w-full mt-6 bg-electric-blue hover:bg-electric-blue/90 text-primary-foreground rounded-xl group"
+                onClick={() => window.open('https://spheres-ai.co', '_blank')}
+              >
+                Explorar Lionheart
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
             </div>
           </motion.div>
         </motion.div>
