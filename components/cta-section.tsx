@@ -51,6 +51,21 @@ export function CTASection() {
       }
 
       setSubmitted(true);
+      setFormData({
+        nombre: '',
+        email: '',
+        telefono: '',
+        organizacion: '',
+        cargo: '',
+        tipoInstitucion: '',
+        interes: '',
+        mensaje: '',
+      });
+      
+      // Reset submitted state after 5 seconds
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 5000);
     } catch (error) {
       console.error('Error submitting form:', error);
       alert('Hubo un error al enviar el formulario. Por favor, intente de nuevo.');
@@ -223,6 +238,21 @@ export function CTASection() {
                             required
                           />
                         </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="role" className="text-foreground">
+                          Cargo
+                        </Label>
+                        <Input
+                          id="role"
+                          placeholder="Ej. Director de TI, Jefe de Operaciones"
+                          className="bg-muted/50 border-border/50 focus:border-electric-blue"
+                          value={formData.cargo}
+                          onChange={(e) => handleChange('cargo', e.target.value)}
+                        />
                       </div>
                     </div>
 
